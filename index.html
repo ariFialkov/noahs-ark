@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Noah's Ark</title>
+<meta name="theme-color" content="#2f8ef0">
+<meta name="description" content="Load the ark, brave the flood. A cinematic 3D ark-sailing game.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="vignette"></div>
+<div id="bars"><i></i><i></i></div>
+
+<div id="book" hidden>
+  <div class="page"><div class="win"></div><p class="cap"></p></div>
+  <div class="doors"><i></i><i></i></div>
+  <div class="black"></div>
+  <div class="rips"></div>
+</div>
+<button id="skip" hidden>Skip ▸▸</button>
+
+<div id="hud" hidden>
+  <div class="ledger"><div class="lbl">ARK VALUE</div><div class="val" id="hudVal">$0.00</div><div class="row"><span class="mult" id="hudMult">×1.00</span><span class="storm"><b id="hudStorm"></b></span></div></div>
+  <div id="toasts"></div>
+  <div id="chips"></div>
+</div>
+
+<div id="top">
+  <div class="logo"><span>NOAH'S</span><b>ARK</b></div>
+  <div class="pills"><div class="pill bal"><small>DEMO CREDITS</small><span id="bal">$0</span></div><button class="round" id="mute" aria-label="Sound">🔊</button><button class="round" id="helpBtn" aria-label="How to play">?</button></div>
+</div>
+
+<div id="menu">
+  <div class="panel">
+    <div class="cards" id="cards"></div>
+    <div class="summary">
+      <div class="stat"><small>STAKE</small><b id="stake">$0.00</b></div>
+      <div class="stat ride"><small>RIDE</small><div class="meter"><i id="ride"></i></div><div class="ends"><span>🛡 Calm</span><span>Wild ⚡</span></div></div>
+      <div class="stat"><small>PAIRS</small><b id="pairs">0</b></div>
+      <div class="stat"><small>ABOARD</small><b id="cap">0/10</b></div>
+      <button class="ghost" id="clear">Clear</button>
+      <button class="cta" id="play">SET SAIL</button>
+    </div>
+  </div>
+</div>
+
+<div id="result" hidden>
+  <div class="card">
+    <div class="rtitle" id="rTitle"></div>
+    <div class="rwin" id="rWin">$0.00</div>
+    <div class="rsub" id="rSub"></div>
+    <div class="rlines" id="rLines"></div>
+    <div class="rbtns"><button class="ghost" id="again2">Change ark</button><button class="cta" id="again">SAIL AGAIN</button></div>
+  </div>
+</div>
+
+<div id="help" hidden>
+  <div class="card">
+    <h2>How to play</h2>
+    <ol>
+      <li><b>Load the ark.</b> Every animal has a value. Together they are your stake.</li>
+      <li><b>Ride the flood.</b> While the storm rages, every animal still aboard grows in value — faster and faster.</li>
+      <li><b>Hold on!</b> Bumps, bends, bridges and waterfalls can throw animals overboard. An animal in the water (safe in its swim ring!) no longer counts.</li>
+      <li><b>Bonuses.</b> Smashing through big moments can multiply everything (×2, ×3, ×5…). Golden crates add cash.</li>
+      <li><b>Land.</b> When the flood calms you win the value of every animal still aboard.</li>
+    </ol>
+    <h3>🌈 Two by Two</h3>
+    <p>Load two of the same species to bond a <b>pair</b>. A pair that lands together pays <b>double</b>, and every pair aboard raises your chance of a rainbow jackpot finale.</p>
+    <h3>🛡 Calm vs ⚡ Wild</h3>
+    <p><b>Calm</b> animals hold on tight: steadier voyages, smaller but more frequent wins. <b>Wild</b> animals make for a rough ride: more empty arks, but far bigger multipliers (up to ~600×). The Ride meter shows your ark's mix.</p>
+    <p class="fine">Every ark returns 96% on average (RTP), whatever you load — your choices shape <i>how</i> it pays, not how much. Results are decided when you set sail. This is a demo using play credits only; no real money.</p>
+    <button class="cta" id="helpClose">GOT IT</button>
+  </div>
+</div>
+<div id="fade"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
